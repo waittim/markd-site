@@ -56,7 +56,9 @@ const translations = {
         },
         footer: {
             privacy: "Privacy Policy",
-            support: "Support"
+            support: "Support",
+            madeByPrefix: "Made by",
+            madeBySuffix: ""
         },
         cta: {
             title: "Build your library",
@@ -236,7 +238,9 @@ const translations = {
         },
         footer: {
             privacy: "隐私政策",
-            support: "技术支持"
+            support: "技术支持",
+            madeByPrefix: "由",
+            madeBySuffix: " 制作"
         },
         cta: {
             title: "开始建立你的生活图鉴",
@@ -416,7 +420,9 @@ const translations = {
         },
         footer: {
             privacy: "隱私政策",
-            support: "技術支援"
+            support: "技術支援",
+            madeByPrefix: "由",
+            madeBySuffix: " 製作"
         },
         cta: {
             title: "開始建立你的生活圖鑑",
