@@ -15,16 +15,18 @@
     function renderNavbar(options = {}) {
         const downloadLink = escapeAttr(options.downloadLink || '#download');
         const showHome = options.showHome === true;
+        // Pages under /zh/ and /zh-tw/ set <html data-root="../"> so shared assets resolve.
+        const root = escapeAttr(document.documentElement.getAttribute('data-root') || '');
 
         return `
             <nav class="navbar">
                 <div class="navbar-container">
                     <div class="navbar-glass">
-                        <a href="index.html" class="navbar-brand">
+                        <a href="./" class="navbar-brand">
                             <img
-                                src="assets/images/Markd-iOS-Default-240.png"
-                                data-src-light="assets/images/Markd-iOS-Default-240.png"
-                                data-src-dark="assets/images/Markd-iOS-Dark-240.png"
+                                src="${root}assets/images/Markd-iOS-Default-240.png"
+                                data-src-light="${root}assets/images/Markd-iOS-Default-240.png"
+                                data-src-dark="${root}assets/images/Markd-iOS-Dark-240.png"
                                 alt="Mark'd"
                                 class="app-icon"
                                 width="32"
@@ -34,7 +36,7 @@
                             <span class="navbar-brand-text">Mark'd</span>
                         </a>
                         <div class="navbar-actions">
-                            ${showHome ? `<a href="index.html" class="navbar-link" data-i18n="nav.home">Home</a>` : ''}
+                            ${showHome ? `<a href="./" class="navbar-link" data-i18n="nav.home">Home</a>` : ''}
                             <a href="${downloadLink}" class="navbar-download-btn" data-i18n="nav.download">Download</a>
                         </div>
                     </div>

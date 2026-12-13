@@ -5,7 +5,7 @@ Marketing site for Mark'd — a private life library for iOS. Static HTML/CSS/JS
 ## Features
 
 - Light / dark theme with system preference and manual override
-- English, Simplified Chinese, and Traditional Chinese (`en` / `zh` / `zh-TW`)
+- English, Simplified Chinese, and Traditional Chinese (`en` / `zh` / `zh-TW`), each with its own static pages (`/`, `/zh/`, `/zh-tw/`) and hreflang
 - Responsive layout for mobile and desktop
 - Shared navbar / footer components
 - Blocking head script for theme and language, then one deferred JS bundle
@@ -18,6 +18,9 @@ markd-site/
 ├── index.html                 # Landing page
 ├── about.html                 # About page
 ├── privacy.html               # Privacy policy
+├── zh/                        # Simplified Chinese pages (generated; do not edit)
+├── zh-tw/                     # Traditional Chinese pages (generated; do not edit)
+├── sitemap.xml                # All 9 URLs with hreflang alternates
 ├── CNAME                      # Custom domain (mark-d.com)
 ├── PRODUCT.md                 # Product brief
 ├── DESIGN.md                  # Design notes
@@ -25,6 +28,7 @@ markd-site/
 ├── start-server.command       # macOS double-click launcher
 ├── scripts/
 │   ├── build-js.sh            # Concatenate JS modules into markd.bundle.js
+│   ├── build-locales.mjs      # Generate zh/ and zh-tw/ pages from the English pages + translations.js
 │   └── optimize-images.py     # Generate WebP variants (requires Pillow)
 └── assets/
     ├── css/
@@ -95,7 +99,7 @@ Pages load one blocking head script and one deferred bundle:
 <script defer src="assets/js/markd.bundle.js"></script>
 ```
 
-`boot.js` sets theme and language before first paint. Edit source modules under `assets/js/`, then rebuild the bundle:
+`boot.js` sets theme and language before first paint (bump the `?v=` on both script tags when you change them). Edit source modules under `assets/js/`, then rebuild the bundle:
 
 ```bash
 ./scripts/build-js.sh
@@ -111,6 +115,25 @@ Bundle order (from `scripts/build-js.sh`):
 6. `translations.js`
 7. `i18n.js`
 8. `main.js`
+
+## Languages
+
+The English pages at the root are the source. `scripts/build-locales.mjs` writes the Chinese pages from them:
+
+- Text: every `data-i18n`, `data-i18n-aria-label`, and `data-i18n-alt` key is filled from `translations.js`, so search engines get Chinese HTML without running JS.
+- Head: title, description, share card, `og:locale`, and JSON-LD come from `translations[lang].meta`; canonical points to the page itself, and the hreflang block is copied from the English page.
+- Paths: `<html data-locale="zh" data-root="../">` tells `boot.js` and the navbar where the site root is.
+
+The URL decides the language. On an English page, `boot.js` sends a Chinese browser (or a saved manual choice) to `/zh/` or `/zh-tw/`; the language switcher saves the choice and goes to the same page in the other language. Localized pages never redirect.
+
+After editing an English page or `translations.js`:
+
+```bash
+./scripts/build-js.sh
+node scripts/build-locales.mjs
+```
+
+`node scripts/build-locales.mjs --check` exits non-zero if a generated page is out of date. Share images for each language are `assets/images/og-image.jpg`, `og-image-zh.jpg`, and `og-image-zh-tw.jpg`.
 
 ## Local Development
 

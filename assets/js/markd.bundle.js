@@ -297,16 +297,18 @@
     function renderNavbar(options = {}) {
         const downloadLink = escapeAttr(options.downloadLink || '#download');
         const showHome = options.showHome === true;
+        // Pages under /zh/ and /zh-tw/ set <html data-root="../"> so shared assets resolve.
+        const root = escapeAttr(document.documentElement.getAttribute('data-root') || '');
 
         return `
             <nav class="navbar">
                 <div class="navbar-container">
                     <div class="navbar-glass">
-                        <a href="index.html" class="navbar-brand">
+                        <a href="./" class="navbar-brand">
                             <img
-                                src="assets/images/Markd-iOS-Default-240.png"
-                                data-src-light="assets/images/Markd-iOS-Default-240.png"
-                                data-src-dark="assets/images/Markd-iOS-Dark-240.png"
+                                src="${root}assets/images/Markd-iOS-Default-240.png"
+                                data-src-light="${root}assets/images/Markd-iOS-Default-240.png"
+                                data-src-dark="${root}assets/images/Markd-iOS-Dark-240.png"
                                 alt="Mark'd"
                                 class="app-icon"
                                 width="32"
@@ -316,7 +318,7 @@
                             <span class="navbar-brand-text">Mark'd</span>
                         </a>
                         <div class="navbar-actions">
-                            ${showHome ? `<a href="index.html" class="navbar-link" data-i18n="nav.home">Home</a>` : ''}
+                            ${showHome ? `<a href="./" class="navbar-link" data-i18n="nav.home">Home</a>` : ''}
                             <a href="${downloadLink}" class="navbar-download-btn" data-i18n="nav.download">Download</a>
                         </div>
                     </div>
@@ -378,7 +380,7 @@
             <footer class="footer">
                 <div class="footer-container">
                     <div class="footer-content">
-                        <a href="index.html" class="footer-brand">Mark'd</a>
+                        <a href="./" class="footer-brand">Mark'd</a>
 
                         <div class="footer-links">
                             <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
@@ -491,6 +493,10 @@ const translations = {
                 privacy: "Privacy Policy - Mark'd"
             }
         },
+        media: {
+            libraryScreen: "Mark'd Library screen",
+            collectionScreen: "Mark'd collection screen with private ratings and notes"
+        },
         nav: {
             download: "Download",
             home: "Home",
@@ -594,6 +600,12 @@ const translations = {
         privacy: {
             title: "Privacy Policy",
             lastUpdated: "Last updated: 2025-12-10",
+            badges: {
+                label: "Privacy Highlights",
+                device: "On-Device Storage",
+                icloud: "Personal iCloud Only",
+                noTracking: "No Ads & Zero Tracking"
+            },
             intro: {
                 title: "Our Commitment to Privacy",
                 content: [
@@ -668,10 +680,26 @@ const translations = {
     zh: {
         meta: {
             title: {
-                home: "Mark'd - 你的私人生活图鉴",
-                about: "关于 - Mark'd",
+                home: "Mark'd 你的私人生活图鉴：红酒、美食、香水私密评分记录 App",
+                about: "关于 Mark'd：iPhone 上的私人评分日记",
                 privacy: "隐私政策 - Mark'd"
-            }
+            },
+            /* Head metadata for the static /zh/ pages (scripts/build-locales.mjs) */
+            description: {
+                home: "扫描条形码或拍张照片，为红酒、美食、咖啡、香水写下只属于自己的评分和笔记。数据保存在你的 iPhone 和 iCloud，没有动态流，没有公开评分。",
+                about: "Mark'd 为什么存在：一本私密的 iPhone 日记，为你喜欢的红酒、美食和地方打分、写笔记。没有动态流，没有广告，没有公开评分。",
+                privacy: "Mark'd 如何把你的评分、照片和笔记保存在 iPhone 和你自己的 iCloud 中，以及应用不会收集哪些数据。"
+            },
+            share: {
+                home: { title: "Mark'd - 你的私人生活图鉴", description: "一本私密的生活图鉴，只记下你真正喜欢的事物。照片、评分与随笔保存在你的设备和 iCloud 中。" },
+                about: { title: "关于 Mark'd", description: "Mark'd 为何而生、哪些内容保持私密，以及一条记录是如何完成的。" },
+                privacy: { title: "隐私政策 - Mark'd", description: "Mark'd 如何把记录保存在你的设备和 iCloud 中，以及应用不会收集什么。" }
+            },
+            imageAlt: "Mark'd：在 iPhone 上私密保存评分、照片与随笔的生活图鉴"
+        },
+        media: {
+            libraryScreen: "Mark'd 图鉴界面",
+            collectionScreen: "Mark'd 收藏界面，显示私人评分与随笔"
         },
         nav: {
             download: "下载应用",
@@ -776,6 +804,12 @@ const translations = {
         privacy: {
             title: "隐私政策",
             lastUpdated: "最后更新：2025-12-10",
+            badges: {
+                label: "隐私要点",
+                device: "数据存于本机",
+                icloud: "仅同步至个人 iCloud",
+                noTracking: "无广告，零追踪"
+            },
             intro: {
                 title: "我们对隐私的承诺",
                 content: [
@@ -850,10 +884,26 @@ const translations = {
     'zh-TW': {
         meta: {
             title: {
-                home: "Mark'd - 你的私人生活圖鑑",
-                about: "關於 - Mark'd",
+                home: "Mark'd 你的私人生活圖鑑：紅酒、美食、香水私密評分紀錄 App",
+                about: "關於 Mark'd：iPhone 上的私人評分日記",
                 privacy: "隱私政策 - Mark'd"
-            }
+            },
+            /* Head metadata for the static /zh-tw/ pages (scripts/build-locales.mjs) */
+            description: {
+                home: "掃描條碼或拍張照片，為紅酒、美食、咖啡、香水寫下只屬於自己的評分與筆記。資料保存在你的 iPhone 和 iCloud，沒有動態流，沒有公開評分。",
+                about: "Mark'd 為什麼存在：一本私密的 iPhone 日記，為你喜歡的紅酒、美食與地方評分、寫筆記。沒有動態流，沒有廣告，沒有公開評分。",
+                privacy: "Mark'd 如何把你的評分、照片與筆記保存在 iPhone 和你自己的 iCloud 中，以及 App 不會收集哪些資料。"
+            },
+            share: {
+                home: { title: "Mark'd - 你的私人生活圖鑑", description: "一本私密的生活圖鑑，只記下你真正喜歡的事物。照片、評分與隨筆保存在你的裝置和 iCloud 中。" },
+                about: { title: "關於 Mark'd", description: "Mark'd 為何而生、哪些內容保持私密，以及一筆紀錄如何完成。" },
+                privacy: { title: "隱私政策 - Mark'd", description: "Mark'd 如何把紀錄保存在你的裝置和 iCloud 中，以及 App 不會收集什麼。" }
+            },
+            imageAlt: "Mark'd：在 iPhone 上私密保存評分、照片與隨筆的生活圖鑑"
+        },
+        media: {
+            libraryScreen: "Mark'd 圖鑑畫面",
+            collectionScreen: "Mark'd 收藏畫面，顯示私人評分與隨筆"
         },
         nav: {
             download: "下載應用",
@@ -958,6 +1008,12 @@ const translations = {
         privacy: {
             title: "隱私政策",
             lastUpdated: "最後更新：2025-12-10",
+            badges: {
+                label: "隱私重點",
+                device: "資料存於本機",
+                icloud: "僅同步至個人 iCloud",
+                noTracking: "無廣告，零追蹤"
+            },
             intro: {
                 title: "我們對隱私的承諾",
                 content: [
@@ -1157,6 +1213,11 @@ if (typeof window !== 'undefined') {
             if (typeof value === 'string') el.setAttribute('aria-label', value);
         });
 
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+            const value = getNestedValue(t, el.getAttribute('data-i18n-alt'));
+            if (typeof value === 'string') el.setAttribute('alt', value);
+        });
+
         document.querySelectorAll('.lang-toggle').forEach((btn) => {
             const span = btn.querySelector('.lang-text');
             if (span) span.textContent = langLabel(currentLang);
@@ -1172,11 +1233,21 @@ if (typeof window !== 'undefined') {
     }
 
     function setLanguage(lang) {
-        if (supportedLangs.includes(lang) && lang !== currentLang) {
-            currentLang = lang;
-            updateLanguage(true);
+        if (!supportedLangs.includes(lang) || lang === currentLang) return;
+
+        // Pages with their own URL per language: remember the choice and go to that page.
+        const boot = window.MarkdBoot;
+        if (boot && typeof boot.pageLocale === 'function' && boot.pageLocale()) {
+            storageSet('lang', lang);
+            storageSet('lang_manual', 'true');
             closeLanguageDropdown();
+            window.location.href = boot.localeUrl(lang) + window.location.hash;
+            return;
         }
+
+        currentLang = lang;
+        updateLanguage(true);
+        closeLanguageDropdown();
     }
 
     function setDropdownExpanded(expanded) {

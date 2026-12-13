@@ -30,7 +30,7 @@
             <footer class="footer">
                 <div class="footer-container">
                     <div class="footer-content">
-                        <a href="index.html" class="footer-brand">Mark'd</a>
+                        <a href="./" class="footer-brand">Mark'd</a>
 
                         <div class="footer-links">
                             <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>

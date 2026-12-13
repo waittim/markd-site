@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-locale="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,6 +8,10 @@
     <meta name="apple-itunes-app" content="app-id=6755139749">
     <title>Mark'd: Private Rating Journal for Wine, Food &amp; Perfume</title>
     <link rel="canonical" href="https://mark-d.com/">
+    <link rel="alternate" hreflang="en" href="https://mark-d.com/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/">
+    <link rel="alternate" hreflang="x-default" href="https://mark-d.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Mark'd">
     <meta property="og:title" content="Mark'd - Your Life Library">
@@ -63,7 +67,7 @@
     }
     </script>
 
-    <script src="assets/js/boot.js"></script>
+    <script src="assets/js/boot.js?v=1356"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,11 +88,11 @@
     <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to content</a>
     <noscript>
         <nav class="static-nav" aria-label="Site">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="https://apps.apple.com/us/app/markd/id6755139749">Download on the App Store</a>
-            <span>Made by <a href="https://www.zekun.blog/">Zekun Wang</a></span>
+            <a href="./" data-i18n="nav.home">Home</a>
+            <a href="about.html" data-i18n="nav.about">About</a>
+            <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+            <a href="https://apps.apple.com/us/app/markd/id6755139749" data-i18n="cta.appStore">Download on the App Store</a>
+            <span><span data-i18n="footer.madeByPrefix">Made by</span> <a href="https://www.zekun.blog/">Zekun Wang</a><span data-i18n="footer.madeBySuffix"></span></span>
         </nav>
     </noscript>
     <!-- Navigation will be inserted by components -->
@@ -143,6 +147,7 @@
                     data-fallback-light="assets/images/screenshot-light-720.png?v=720"
                     data-fallback-dark="assets/images/screenshot-dark-720.png?v=720"
                     alt="Mark'd Library screen"
+                    data-i18n-alt="media.libraryScreen"
                     class="phone-screenshot"
                     width="360"
                     height="736"
@@ -172,6 +177,7 @@ No feed or public scores, just your taste over time.</p>
                                 data-fallback-light="assets/images/collection-light-720.png?v=720"
                                 data-fallback-dark="assets/images/collection-dark-720.png?v=720"
                                 alt="Mark'd collection screen with private ratings and notes"
+                                data-i18n-alt="media.collectionScreen"
                                 class="feature-spotlight-img"
                                 width="280"
                                 height="572"
@@ -286,6 +292,6 @@ No feed or public scores, just your taste over time.</p>
     </script>
 
     <!-- Scripts -->
-    <script defer src="assets/js/markd.bundle.js?v=1355"></script>
+    <script defer src="assets/js/markd.bundle.js?v=1356"></script>
 </body>
 </html>

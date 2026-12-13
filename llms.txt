@@ -2,13 +2,15 @@
 
 > Mark'd is a private life library for iOS. It keeps photos, ratings, and notes for what you actually like. Records stay on your device and, if you turn it on, in your personal iCloud. There is no feed, no public scores, and no ads.
 
-The HTML of this site is in English. Simplified Chinese (你的私人生活图鉴) and Traditional Chinese (你的私人生活圖鑑) are applied in the browser. The facts below are the same in every language.
+Every page exists in English at the site root, in Simplified Chinese (你的私人生活图鉴) under https://mark-d.com/zh/, and in Traditional Chinese (你的私人生活圖鑑) under https://mark-d.com/zh-tw/. The facts below are the same in every language.
 
 ## Pages
 
 - [Home](https://mark-d.com/): Product introduction and download.
 - [About](https://mark-d.com/about.html): Mission, values, how a record is made, and contact.
 - [Privacy Policy](https://mark-d.com/privacy.html): What is stored, iCloud sync, analytics, and the rights of the person using the app. Last updated 2025-12-10.
+- [首页（简体中文）](https://mark-d.com/zh/), [关于](https://mark-d.com/zh/about.html), [隐私政策](https://mark-d.com/zh/privacy.html)
+- [首頁（繁體中文）](https://mark-d.com/zh-tw/), [關於](https://mark-d.com/zh-tw/about.html), [隱私政策](https://mark-d.com/zh-tw/privacy.html)
 
 ## Product
 

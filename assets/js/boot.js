@@ -8,6 +8,10 @@
     var SUPPORTED_LANGS = ['en', 'zh', 'zh-TW'];
     var HTML_LANG = { en: 'en', zh: 'zh-Hans', 'zh-TW': 'zh-Hant' };
     var LANG_LABELS = { en: 'En', zh: '简', 'zh-TW': '繁' };
+    /* Each language has its own static pages: / (en), /zh/, /zh-tw/.
+       <html data-locale> names the page's language; data-root points back to the site root. */
+    var LANG_DIRS = { en: '', zh: 'zh/', 'zh-TW': 'zh-tw/' };
+    var PAGE_FILES = { home: '', about: 'about.html', privacy: 'privacy.html' };
 
     function storageGet(key) {
         try {
@@ -112,15 +116,50 @@
         return LANG_LABELS[lang] || LANG_LABELS.en;
     }
 
+    function pageLocale() {
+        var lang = document.documentElement.getAttribute('data-locale');
+        return SUPPORTED_LANGS.indexOf(lang) === -1 ? null : lang;
+    }
+
+    function siteRoot() {
+        return document.documentElement.getAttribute('data-root') || '';
+    }
+
+    function currentPage() {
+        var file = (window.location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+        return PAGE_FILES.hasOwnProperty(file) && file !== 'home' ? file : 'home';
+    }
+
+    /* Relative URL of this page in another language, e.g. "../about.html" or "zh/". */
+    function localeUrl(lang) {
+        if (!LANG_DIRS.hasOwnProperty(lang)) lang = 'en';
+        return (siteRoot() + LANG_DIRS[lang] + PAGE_FILES[currentPage()]) || './';
+    }
+
     try {
         document.documentElement.setAttribute('data-theme', detectTheme());
-        applyDocumentLang(resolveLang());
+        var fixedLang = pageLocale();
+        if (fixedLang) {
+            /* English pages are the default entry: send a first-time Chinese browser
+               (or a saved manual choice) to its own pages. Localized pages never redirect. */
+            var preferred = resolveLang();
+            if (fixedLang === 'en' && preferred !== 'en') {
+                document.documentElement.style.visibility = 'hidden';
+                window.location.replace(localeUrl(preferred) + window.location.search + window.location.hash);
+            }
+            applyDocumentLang(fixedLang);
+        } else {
+            applyDocumentLang(resolveLang());
+        }
     } catch (e) {}
 
     window.MarkdBoot = {
         supportedLangs: SUPPORTED_LANGS,
         detectLang: detectLang,
         langLabel: langLabel,
+        pageLocale: pageLocale,
+        siteRoot: siteRoot,
+        localeUrl: localeUrl,
         applyDocumentLang: applyDocumentLang,
         ensureCjkFont: ensureCjkFont,
         applyThemedImages: applyThemedImages

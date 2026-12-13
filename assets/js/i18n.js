@@ -117,6 +117,11 @@
             if (typeof value === 'string') el.setAttribute('aria-label', value);
         });
 
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+            const value = getNestedValue(t, el.getAttribute('data-i18n-alt'));
+            if (typeof value === 'string') el.setAttribute('alt', value);
+        });
+
         document.querySelectorAll('.lang-toggle').forEach((btn) => {
             const span = btn.querySelector('.lang-text');
             if (span) span.textContent = langLabel(currentLang);
@@ -132,11 +137,21 @@
     }
 
     function setLanguage(lang) {
-        if (supportedLangs.includes(lang) && lang !== currentLang) {
-            currentLang = lang;
-            updateLanguage(true);
+        if (!supportedLangs.includes(lang) || lang === currentLang) return;
+
+        // Pages with their own URL per language: remember the choice and go to that page.
+        const boot = window.MarkdBoot;
+        if (boot && typeof boot.pageLocale === 'function' && boot.pageLocale()) {
+            storageSet('lang', lang);
+            storageSet('lang_manual', 'true');
             closeLanguageDropdown();
+            window.location.href = boot.localeUrl(lang) + window.location.hash;
+            return;
         }
+
+        currentLang = lang;
+        updateLanguage(true);
+        closeLanguageDropdown();
     }
 
     function setDropdownExpanded(expanded) {

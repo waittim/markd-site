@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-locale="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,6 +8,10 @@
     <meta name="apple-itunes-app" content="app-id=6755139749">
     <title>About Mark'd: A Private Rating Journal for iPhone</title>
     <link rel="canonical" href="https://mark-d.com/about.html">
+    <link rel="alternate" hreflang="en" href="https://mark-d.com/about.html">
+    <link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/about.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/about.html">
+    <link rel="alternate" hreflang="x-default" href="https://mark-d.com/about.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Mark'd">
     <meta property="og:title" content="About - Mark'd">
@@ -40,7 +44,7 @@
     }
     </script>
 
-    <script src="assets/js/boot.js"></script>
+    <script src="assets/js/boot.js?v=1356"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,10 +65,10 @@
     <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to content</a>
     <noscript>
         <nav class="static-nav" aria-label="Site">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="https://apps.apple.com/us/app/markd/id6755139749">Download on the App Store</a>
+            <a href="./" data-i18n="nav.home">Home</a>
+            <a href="about.html" data-i18n="nav.about">About</a>
+            <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+            <a href="https://apps.apple.com/us/app/markd/id6755139749" data-i18n="cta.appStore">Download on the App Store</a>
         </nav>
     </noscript>
     <!-- Navigation will be inserted by components -->
@@ -175,6 +179,6 @@
     </script>
 
     <!-- Scripts -->
-    <script defer src="assets/js/markd.bundle.js?v=1355"></script>
+    <script defer src="assets/js/markd.bundle.js?v=1356"></script>
 </body>
 </html>
