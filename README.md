@@ -41,7 +41,7 @@ markd-site/
     │       ├── navbar.js
     │       ├── footer.js
     │       └── index.js
-    └── images/                # App icons and screenshots (PNG + WebP)
+    └── images/                # App icons, 720px screenshots (PNG + WebP), og-image.jpg (1200×630 share card)
 ```
 
 ## Design Tokens
@@ -149,7 +149,7 @@ Possible, but some browsers may block or mis-resolve paths. Use a local server i
 
 ## Image Optimization
 
-Generate WebP siblings for the full-resolution screenshot PNGs (1349×2760, PNG kept as fallback):
+Resize the product screenshots to 720px wide (2x the largest 360 CSS px display) and write WebP plus a PNG fallback. Drop new full-resolution exports in as `*-720.png`, run the script, then bump the `?v=` query on the `<img>` tags:
 
 ```bash
 pip3 install pillow

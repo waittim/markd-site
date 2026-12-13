@@ -486,8 +486,8 @@ const translations = {
     en: {
         meta: {
             title: {
-                home: "Mark'd - Your Life Library",
-                about: "About - Mark'd",
+                home: "Mark'd: Private Rating Journal for Wine, Food & Perfume",
+                about: "About Mark'd: A Private Rating Journal for iPhone",
                 privacy: "Privacy Policy - Mark'd"
             }
         },
