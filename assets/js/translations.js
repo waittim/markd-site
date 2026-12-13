@@ -317,7 +317,7 @@ const translations = {
         },
         privacy: {
             title: "隐私政策",
-            lastUpdated: "最后更新：2025-12-10",
+            lastUpdated: "最后更新：2026-12-13",
             badges: {
                 label: "隐私要点",
                 device: "数据存于本机",
@@ -376,7 +376,7 @@ const translations = {
             },
             children: {
                 title: "儿童隐私",
-                content: "Mark'd 不适用于 13 岁以下的儿童。我们不会故意收集 13 岁以下儿童的个人信息。"
+                content: "Mark'd 不适用于不满 14 周岁的儿童。我们不会故意收集不满 14 周岁儿童的个人信息。"
             },
             changes: {
                 title: "政策变更",
@@ -923,7 +923,7 @@ const translations = {
         },
         privacy: {
             title: "개인정보 처리방침",
-            lastUpdated: "최종 수정일: 2025년 12월 10일",
+            lastUpdated: "최종 수정일: 2026년 12월 13일",
             badges: {
                 label: "개인정보 보호 요약",
                 device: "기기에만 저장",
@@ -982,7 +982,7 @@ const translations = {
             },
             children: {
                 title: "아동의 개인정보",
-                content: "Mark'd는 만 13세 미만 아동을 대상으로 하지 않습니다. 저희는 만 13세 미만 아동의 개인정보를 고의로 수집하지 않습니다."
+                content: "Mark'd는 만 14세 미만 아동을 대상으로 하지 않습니다. 저희는 만 14세 미만 아동의 개인정보를 고의로 수집하지 않습니다."
             },
             changes: {
                 title: "방침의 변경",

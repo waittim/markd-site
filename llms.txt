@@ -25,5 +25,5 @@ Every page exists in English at the site root, in Simplified Chinese (你的私�
 - Scan & Mark recognizes a barcode and attaches it to the moment, along with a photo, a private rating, and a note.
 - Share cards are created only when the person chooses to send one.
 - If iCloud sync is on, the data is the person's own iCloud data. Mark'd does not sell personal data.
-- Mark'd is not intended for children under 13.
+- Mark'd is not intended for children under 13 (under 14 on the Simplified Chinese and Korean pages, following local law).
 - The site is published at https://mark-d.com.
