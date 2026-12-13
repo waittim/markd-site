@@ -94,6 +94,7 @@ html[lang="zh-Hant"] body {
 
 html[lang="ja"] body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Noto Sans JP", "Segoe UI", "Yu Gothic UI", sans-serif;
+    line-break: strict;
 }
 
 html[lang="ko"] body {
@@ -1495,6 +1496,61 @@ body[data-page="home"] .footer {
 
     .btn-primary {
         width: 100%;
+    }
+}
+
+/* Japanese and Korean page layout */
+html:is([lang="ja"], [lang="ko"]) :is(.navbar-brand, .footer-brand) {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+html[lang="ja"] .content-section p {
+    text-wrap: pretty;
+}
+
+html:is([lang="ja"], [lang="ko"]) :is(
+    .feature-spotlight-desc, .capability p, .philosophy-content p, .philosophy-signature,
+    .cta-title, .content-cta-title, .content-cta-desc, .content-subtitle,
+    .content-page li, .contact-card-body p
+) {
+    text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+    /* Each authored Japanese headline line has up to 11 full-width characters. */
+    html[lang="ja"] .features-content-side .features-title,
+    html[lang="ja"] .philosophy-title {
+        font-size: clamp(1.5rem, 8vw, 2.15rem);
+    }
+
+    html[lang="ja"] .content-title {
+        font-size: clamp(1.625rem, 8.5vw, 2.4rem);
+    }
+
+    html:is([lang="ja"], [lang="ko"]) .hero-subtitle span {
+        display: block;
+        white-space: normal;
+        text-wrap: balance;
+    }
+
+    html:is([lang="ja"], [lang="ko"]) .cta-title {
+        font-size: clamp(1.5rem, 8vw, 2rem);
+    }
+
+    html:is([lang="ja"], [lang="ko"]) .content-cta-title {
+        font-size: clamp(1.25rem, 6.75vw, 1.6rem);
+    }
+}
+
+@media (max-width: 360px) {
+    html[lang="ja"] .philosophy-signature {
+        font-size: 0.9375rem;
+    }
+
+    html:is([lang="ja"], [lang="ko"]) :is(.contact-card, .content-cta-card) {
+        padding-inline: 16px;
     }
 }
 
