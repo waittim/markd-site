@@ -12,6 +12,8 @@
         }
         if (lang === 'zh') return '简';
         if (lang === 'zh-TW') return '繁';
+        if (lang === 'ja') return '日';
+        if (lang === 'ko') return '한';
         return 'En';
     }
 
@@ -54,7 +56,7 @@
                                     </svg>
                                 </button>
                             </div>
-                            <div class="footer-copyright">© <span id="year"></span> · <span data-i18n="footer.madeByPrefix">Made by</span> <a href="https://www.zekun.blog/" class="footer-credit">Zekun Wang</a><span data-i18n="footer.madeBySuffix"></span></div>
+                            <div class="footer-copyright">© <span id="year"></span></div>
                         </div>
                     </div>
                 </div>

@@ -5,12 +5,14 @@
 (function () {
     'use strict';
 
-    var SUPPORTED_LANGS = ['en', 'zh', 'zh-TW'];
-    var HTML_LANG = { en: 'en', zh: 'zh-Hans', 'zh-TW': 'zh-Hant' };
-    var LANG_LABELS = { en: 'En', zh: '简', 'zh-TW': '繁' };
-    /* Each language has its own static pages: / (en), /zh/, /zh-tw/.
+    var SUPPORTED_LANGS = ['en', 'zh', 'zh-TW', 'ja', 'ko'];
+    var HTML_LANG = { en: 'en', zh: 'zh-Hans', 'zh-TW': 'zh-Hant', ja: 'ja', ko: 'ko' };
+    var LANG_LABELS = { en: 'En', zh: '简', 'zh-TW': '繁', ja: '日', ko: '한' };
+    /* Each language has its own static pages: / (en), /zh/, /zh-tw/, /ja/, /ko/.
        <html data-locale> names the page's language; data-root points back to the site root. */
-    var LANG_DIRS = { en: '', zh: 'zh/', 'zh-TW': 'zh-tw/' };
+    var LANG_DIRS = { en: '', zh: 'zh/', 'zh-TW': 'zh-tw/', ja: 'ja/', ko: 'ko/' };
+    /* Web font for CJK text on systems without a good built-in one (Apple devices use the system font). */
+    var CJK_FONTS = { zh: 'Noto+Sans+SC', 'zh-TW': 'Noto+Sans+TC', ja: 'Noto+Sans+JP', ko: 'Noto+Sans+KR' };
     var PAGE_FILES = { home: '', about: 'about.html', privacy: 'privacy.html' };
 
     function storageGet(key) {
@@ -49,6 +51,8 @@
             return 'zh-TW';
         }
         if (browserLang.indexOf('zh') === 0) return 'zh';
+        if (browserLang.indexOf('ja') === 0) return 'ja';
+        if (browserLang.indexOf('ko') === 0) return 'ko';
         return 'en';
     }
 
@@ -62,12 +66,11 @@
     }
 
     function cjkFontHref(lang) {
-        var family = lang === 'zh-TW' ? 'Noto+Sans+TC' : 'Noto+Sans+SC';
-        return 'https://fonts.googleapis.com/css2?family=' + family + ':wght@400;500;700&display=swap';
+        return 'https://fonts.googleapis.com/css2?family=' + CJK_FONTS[lang] + ':wght@400;500;700&display=swap';
     }
 
     function ensureCjkFont(lang) {
-        if (!lang || String(lang).indexOf('zh') !== 0) return;
+        if (!CJK_FONTS.hasOwnProperty(lang)) return;
         var href = cjkFontHref(lang);
         var existing = document.getElementById('font-noto-cjk') || document.getElementById('font-noto-sc');
         if (!existing) {
@@ -140,8 +143,8 @@
         document.documentElement.setAttribute('data-theme', detectTheme());
         var fixedLang = pageLocale();
         if (fixedLang) {
-            /* English pages are the default entry: send a first-time Chinese browser
-               (or a saved manual choice) to its own pages. Localized pages never redirect. */
+            /* English pages are the default entry: send a first-time Chinese, Japanese or
+               Korean browser (or a saved manual choice) to its own pages. Localized pages never redirect. */
             var preferred = resolveLang();
             if (fixedLang === 'en' && preferred !== 'en') {
                 document.documentElement.style.visibility = 'hidden';

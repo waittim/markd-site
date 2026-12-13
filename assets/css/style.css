@@ -92,6 +92,17 @@ html[lang="zh-Hant"] body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans TC", "Noto Sans SC", "Segoe UI", sans-serif;
 }
 
+html[lang="ja"] body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Noto Sans JP", "Segoe UI", "Yu Gothic UI", sans-serif;
+}
+
+html[lang="ko"] body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", "Malgun Gothic", sans-serif;
+    /* Korean wraps between words, not inside them */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
 .sf-display {
     font-weight: 700;
     letter-spacing: -0.022em;
@@ -1056,15 +1067,6 @@ h3, h4, h5, h6 {
     white-space: nowrap;
 }
 
-.footer-credit {
-    color: inherit;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 100ms ease-out;
-}
-
-.footer-credit:hover { color: var(--text-primary); }
-
 /* --- Content Pages (About, Privacy) --- */
 .content-page {
     padding-top: calc(112px + env(safe-area-inset-top, 0px));
@@ -1537,7 +1539,6 @@ body[data-page="home"] .footer {
     .footer-btn,
     .footer-brand,
     .footer-links a,
-    .footer-credit,
     .philosophy-link,
     .lang-option {
         transition: none;

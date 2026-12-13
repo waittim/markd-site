@@ -18,6 +18,7 @@
         const isFB = /FB_IAB|FBAV|FBAN/i.test(ua);
         const isTikTok = /ByteLocale|musical_ly|TikTok/i.test(ua);
         const isLine = /Line\//i.test(ua);
+        const isKakao = /KAKAOTALK/i.test(ua);
         const isTwitter = /Twitter/i.test(ua);
         
         // General iOS WebView (iOS devices with non-Safari webview string)
@@ -27,7 +28,7 @@
             (!/Safari/i.test(ua) && /AppleWebKit/i.test(ua))
         );
 
-        return isInstagram || isWeChat || isFB || isTikTok || isLine || isTwitter || isIOSWebView;
+        return isInstagram || isWeChat || isFB || isTikTok || isLine || isKakao || isTwitter || isIOSWebView;
     }
 
     const APP_STORE_ID = '6755139749';

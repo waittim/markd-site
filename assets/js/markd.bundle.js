@@ -22,6 +22,7 @@
         const isFB = /FB_IAB|FBAV|FBAN/i.test(ua);
         const isTikTok = /ByteLocale|musical_ly|TikTok/i.test(ua);
         const isLine = /Line\//i.test(ua);
+        const isKakao = /KAKAOTALK/i.test(ua);
         const isTwitter = /Twitter/i.test(ua);
         
         // General iOS WebView (iOS devices with non-Safari webview string)
@@ -31,7 +32,7 @@
             (!/Safari/i.test(ua) && /AppleWebKit/i.test(ua))
         );
 
-        return isInstagram || isWeChat || isFB || isTikTok || isLine || isTwitter || isIOSWebView;
+        return isInstagram || isWeChat || isFB || isTikTok || isLine || isKakao || isTwitter || isIOSWebView;
     }
 
     const APP_STORE_ID = '6755139749';
@@ -297,7 +298,7 @@
     function renderNavbar(options = {}) {
         const downloadLink = escapeAttr(options.downloadLink || '#download');
         const showHome = options.showHome === true;
-        // Pages under /zh/ and /zh-tw/ set <html data-root="../"> so shared assets resolve.
+        // Localized pages (/zh/, /zh-tw/, /ja/, /ko/) set <html data-root="../"> so shared assets resolve.
         const root = escapeAttr(document.documentElement.getAttribute('data-root') || '');
 
         return `
@@ -362,6 +363,8 @@
         }
         if (lang === 'zh') return '简';
         if (lang === 'zh-TW') return '繁';
+        if (lang === 'ja') return '日';
+        if (lang === 'ko') return '한';
         return 'En';
     }
 
@@ -404,7 +407,7 @@
                                     </svg>
                                 </button>
                             </div>
-                            <div class="footer-copyright">© <span id="year"></span> · <span data-i18n="footer.madeByPrefix">Made by</span> <a href="https://www.zekun.blog/" class="footer-credit">Zekun Wang</a><span data-i18n="footer.madeBySuffix"></span></div>
+                            <div class="footer-copyright">© <span id="year"></span></div>
                         </div>
                     </div>
                 </div>
@@ -542,9 +545,7 @@ const translations = {
         },
         footer: {
             privacy: "Privacy Policy",
-            support: "Support",
-            madeByPrefix: "Made by",
-            madeBySuffix: ""
+            support: "Support"
         },
         cta: {
             title: "Build your library",
@@ -746,9 +747,7 @@ const translations = {
         },
         footer: {
             privacy: "隐私政策",
-            support: "技术支持",
-            madeByPrefix: "由",
-            madeBySuffix: " 制作"
+            support: "技术支持"
         },
         cta: {
             title: "开始建立你的生活图鉴",
@@ -950,9 +949,7 @@ const translations = {
         },
         footer: {
             privacy: "隱私政策",
-            support: "技術支援",
-            madeByPrefix: "由",
-            madeBySuffix: " 製作"
+            support: "技術支援"
         },
         cta: {
             title: "開始建立你的生活圖鑑",
@@ -1084,6 +1081,410 @@ const translations = {
             step2: "2. 選擇「在 Safari 或預設瀏覽器中開啟」",
             dismiss: "我知道了"
         }
+    },
+    ja: {
+        meta: {
+            title: {
+                home: "Mark'd：ワイン・グルメ・香水の記録アプリ｜自分だけの評価とメモ",
+                about: "Mark'dについて｜iPhoneで残す、自分だけの評価メモ",
+                privacy: "プライバシーポリシー - Mark'd"
+            },
+            /* Head metadata for the static /ja/ pages (scripts/build-locales.mjs) */
+            description: {
+                home: "バーコードを読み取るか写真を撮って、ワイン、料理、コーヒー、香水に自分だけの評価とメモを残せます。データの保存先はiPhoneとiCloudだけ。SNSのようなタイムラインも、みんなの評価もありません。",
+                about: "Mark'dが生まれた理由：好きなワインや料理、場所に点数とメモを残す、iPhoneのプライベートな日記。タイムラインも広告も、みんなの評価もありません。",
+                privacy: "Mark'dが評価・写真・メモをiPhoneとあなた自身のiCloudにどう保存するか、そしてアプリが収集しないデータについて。"
+            },
+            share: {
+                home: { title: "Mark'd - あなただけの暮らしの図鑑", description: "本当に好きなものだけを記録する、プライベートな図鑑。写真・評価・メモはデバイスとiCloudに保存されます。" },
+                about: { title: "Mark'dについて", description: "Mark'dが生まれた理由、プライベートに保たれるもの、そして記録の残し方。" },
+                privacy: { title: "プライバシーポリシー - Mark'd", description: "Mark'dが記録をデバイスとiCloudにどう保存するか、そしてアプリが収集しないもの。" }
+            },
+            imageAlt: "Mark'd：評価・写真・メモをiPhoneにプライベートに残す図鑑アプリ"
+        },
+        media: {
+            libraryScreen: "Mark'dの図鑑画面",
+            collectionScreen: "プライベートな評価とメモが並ぶMark'dのコレクション画面"
+        },
+        nav: {
+            download: "ダウンロード",
+            home: "ホーム",
+            about: "Mark'dについて"
+        },
+        a11y: {
+            skip: "本文へスキップ",
+            langToggle: "言語を切り替える",
+            langMenu: "言語",
+            themeToLight: "ライトモードに切り替える",
+            themeToDark: "ダークモードに切り替える"
+        },
+        hero: {
+            titleLine1: "あなただけの",
+            titleLine2: "暮らしの図鑑",
+            subtitlePre: "すべてを記録しなくていい。",
+            subtitlePost: "大切なものだけを残そう。"
+        },
+        features: {
+            titleLine1: "その瞬間をとらえて、",
+            titleHighlight: "自分のためだけに残す。",
+            spotlight: {
+                title: "静かな、自分だけのコレクション",
+                desc: "写真、評価、メモはデバイスとiCloudに。\nタイムラインもみんなの評価もなく、積み重なっていくのはあなたの好みだけ。"
+            },
+            cards: {
+                scan: { title: "スキャンして記録", desc: "バーコードにカメラを向けるだけ。Mark'dが商品を認識して、その瞬間の記録に添えます。" },
+                visual: { title: "写真で残す記憶", desc: "その瞬間の空気感をそのままに。写真は圧縮で劣化することなく、鮮明なまま残ります。" },
+                rating: { title: "自分だけの評価", desc: "自分の基準で点数をつけて、ひとことメモを添えて。" },
+                share: { title: "シェアカード", desc: "写真と評価から、洗練されたシェアカードを自動で作成します。" },
+                cloud: { title: "iCloud同期", desc: "データはデバイスとあなたのiCloudに。プライベートで安全、いつでも同期されます。" }
+            }
+        },
+        philosophy: {
+            titleLine1: "アルゴリズムではなく、",
+            titleLine2: "あなたの好みで。",
+            content: [
+                "一本のワイン、一軒のカフェ、ひとつの香り。すぐに過ぎ去るものもあれば、もう一度思い出したくなる記憶になるものもあります。",
+                "Mark'dはその記録をあなたのデバイスとiCloudに残します。あとで見返しても、そのメモはずっとあなただけのものです。"
+            ],
+            signature: "Mark'd. 体験を記憶し、自分の暮らしを知る。",
+            link: "プライバシーへの約束を読む"
+        },
+        footer: {
+            privacy: "プライバシーポリシー",
+            support: "サポート"
+        },
+        cta: {
+            title: "あなたの図鑑をつくろう",
+            subtitle: "Mark'dをダウンロードして、本当に好きなものをプライベートに記録しよう。",
+            appStore: "App Storeからダウンロード"
+        },
+        about: {
+            title: "Mark'dについて",
+            subtitle: "本当に好きなもののための、プライベートな図鑑。",
+            mission: {
+                title: "私たちの想い",
+                content: [
+                    "Mark'dは、好きなものをプライベートに記録するためのアプリです。点数とメモはその瞬間とともに残り、いつでも自分の好みを振り返ることができます。",
+                    "この図鑑はあなたのためのもの。誰かに見せるためのものではありません。"
+                ]
+            },
+            values: {
+                title: "大切にしていること",
+                privacy: {
+                    title: "プライバシーを最優先に",
+                    content: "記録、写真、評価、メモはデバイスに保存されます。iCloudをオンにすると、あなた個人のiCloudアカウントに同期されます。私たちがそのデータを販売することはなく、アプリに広告も表示されません。"
+                },
+                authenticity: {
+                    title: "誰かのためではなく、自分のために",
+                    content: "記録はあなたの図鑑の中だけに。タイムラインも、みんなの平均点もありません。"
+                },
+                quality: {
+                    title: "大切なものだけを残す",
+                    content: "すべてを記録する必要はありません。もう一度出会いたい料理、ワイン、場所だけを残せばいいのです。"
+                }
+            },
+            how: {
+                title: "使い方",
+                content: [
+                    "記録にかかるのは、ほんの一瞬です。"
+                ],
+                list: [
+                    "バーコードにカメラを向けるか、写真を撮ります。",
+                    "点数と短いメモを添えます。",
+                    "記録はデバイスに保存され、同期をオンにすればiCloudにも保存されます。",
+                    "シェアカードは、送りたいときにだけ作成します。"
+                ]
+            },
+            team: {
+                title: "Mark'dをつくる人たち",
+                content: "Mark'dは小さなチームがつくっています。SNSではなく、プライベートな図鑑です。"
+            },
+            contact: {
+                title: "お問い合わせ",
+                content: "ご質問やご意見をお待ちしています。"
+            }
+        },
+        privacy: {
+            title: "プライバシーポリシー",
+            lastUpdated: "最終更新日：2025年12月10日",
+            badges: {
+                label: "プライバシーのポイント",
+                device: "データはデバイスに保存",
+                icloud: "同期先は個人のiCloudのみ",
+                noTracking: "広告なし・トラッキングなし"
+            },
+            intro: {
+                title: "プライバシーへの取り組み",
+                content: [
+                    "Mark'dは、プライバシーは基本的な権利であると考えています。本プライバシーポリシーでは、Mark'dをご利用いただく際に、私たちがどのように情報を収集、利用、保護するかを説明します。",
+                    "Mark'dを利用することで、本ポリシーに従った情報の収集と利用に同意したものとみなされます。"
+                ]
+            },
+            data: {
+                title: "収集するデータ",
+                local: {
+                    title: "ローカルデータ",
+                    content: "記録、写真、評価、メモはすべてお使いのデバイスに保存されます。iCloudでの同期を明示的に選択しない限り、このデータがデバイスの外に出ることはありません。"
+                },
+                icloud: {
+                    title: "iCloud同期",
+                    content: "iCloud同期を有効にすると、データは暗号化され、あなた個人のiCloudアカウントに保存されます。このデータにはAppleのプライバシーポリシーが適用され、私たちがアクセスすることはできません。"
+                },
+                analytics: {
+                    title: "利用状況の分析",
+                    content: "アプリの改善のため、匿名の利用状況データを収集する場合があります。このデータには、個人情報や記録の内容は一切含まれません。"
+                }
+            },
+            use: {
+                title: "データの利用目的",
+                list: [
+                    "Mark'dのサービスを提供・維持するため",
+                    "アプリの体験を改善・最適化するため",
+                    "サポートへのお問い合わせに対応するため"
+                ],
+                note: "マーケティングを目的として、個人データを第三者に販売、貸与、共有することはありません。"
+            },
+            security: {
+                title: "データのセキュリティ",
+                content: [
+                    "私たちはデータのセキュリティを重視しています。デバイスに保存されたデータはすべて、iOSのセキュリティ機能によって保護されます。",
+                    "iCloud同期をご利用の場合、データはAppleの暗号化基準に基づき、通信中も保存時も暗号化されます。"
+                ]
+            },
+            rights: {
+                title: "あなたの権利",
+                content: [
+                    "あなたには、次のことを行う権利があります。"
+                ],
+                list: [
+                    "Mark'dに保存されたすべてのデータにアクセスすること（データはすべてお使いのデバイス上にあります）",
+                    "いつでも、データの一部またはすべてを削除すること",
+                    "データをデバイス上だけに残したい場合に、iCloud同期をオフにすること",
+                    "標準的な形式でデータを書き出すこと"
+                ]
+            },
+            children: {
+                title: "お子様のプライバシー",
+                content: "Mark'dは13歳未満のお子様を対象としていません。13歳未満のお子様から個人情報を意図的に収集することはありません。"
+            },
+            changes: {
+                title: "本ポリシーの変更",
+                content: "本プライバシーポリシーは随時更新されることがあります。変更があった場合は、新しいプライバシーポリシーをこのページに掲載し、「最終更新日」を更新することでお知らせします。"
+            },
+            contact: {
+                title: "お問い合わせ",
+                content: "本プライバシーポリシーに関するご質問は、以下までご連絡ください："
+            }
+        },
+        inapp: {
+            title: "Safariで開く",
+            subtitle: "アプリ内ブラウザではApp Storeを直接開けません。",
+            step1: "1. 右上のメニュー（•••）をタップ",
+            step2: "2.「Safariで開く」またはデフォルトのブラウザを選択",
+            dismiss: "OK"
+        }
+    },
+    ko: {
+        meta: {
+            title: {
+                home: "Mark'd: 와인·맛집·향수 기록 앱, 나만의 취향 도감",
+                about: "Mark'd 소개: iPhone 속 나만의 평점 일기",
+                privacy: "개인정보 처리방침 - Mark'd"
+            },
+            /* Head metadata for the static /ko/ pages (scripts/build-locales.mjs) */
+            description: {
+                home: "바코드를 스캔하거나 사진을 찍고, 와인·음식·커피·향수에 나만의 평점과 메모를 남기세요. 데이터는 iPhone과 iCloud에만 저장되며, 피드도 공개 평점도 없어요.",
+                about: "Mark'd를 만든 이유: 좋아하는 와인, 음식, 장소에 점수와 메모를 남기는 iPhone 속 비공개 일기. 피드도, 광고도, 공개 평점도 없어요.",
+                privacy: "Mark'd가 평점, 사진, 메모를 iPhone과 내 iCloud에 저장하는 방식, 그리고 앱이 수집하지 않는 데이터에 대해 설명합니다."
+            },
+            share: {
+                home: { title: "Mark'd - 나만의 취향 도감", description: "정말 좋아하는 것만 기록하는 비공개 도감. 사진, 평점, 메모는 기기와 iCloud에 저장돼요." },
+                about: { title: "Mark'd 소개", description: "Mark'd를 만든 이유, 비공개로 지켜지는 것들, 그리고 기록 하나가 완성되는 과정." },
+                privacy: { title: "개인정보 처리방침 - Mark'd", description: "Mark'd가 기록을 기기와 iCloud에 저장하는 방식과 앱이 수집하지 않는 것." }
+            },
+            imageAlt: "Mark'd: 평점, 사진, 메모를 iPhone에 비공개로 보관하는 취향 도감"
+        },
+        media: {
+            libraryScreen: "Mark'd 도감 화면",
+            collectionScreen: "비공개 평점과 메모가 담긴 Mark'd 컬렉션 화면"
+        },
+        nav: {
+            download: "다운로드",
+            home: "홈",
+            about: "소개"
+        },
+        a11y: {
+            skip: "본문으로 건너뛰기",
+            langToggle: "언어 변경",
+            langMenu: "언어",
+            themeToLight: "라이트 모드로 전환",
+            themeToDark: "다크 모드로 전환"
+        },
+        hero: {
+            titleLine1: "나만의",
+            titleLine2: "취향 도감",
+            subtitlePre: "모든 걸 기록할 필요는 없어요.",
+            subtitlePost: "소중한 것만 남기면 돼요."
+        },
+        features: {
+            titleLine1: "지금 이 순간을 담고,",
+            titleHighlight: "나를 위해 간직하세요.",
+            spotlight: {
+                title: "조용한 나만의 컬렉션",
+                desc: "사진, 평점, 메모는 내 기기와 iCloud에.\n피드도 공개 평점도 없이, 차곡차곡 쌓이는 나의 취향만 남아요."
+            },
+            cards: {
+                scan: { title: "스캔해서 기록", desc: "바코드에 카메라를 대면 Mark'd가 제품을 알아보고 그 순간의 기록에 연결해요." },
+                visual: { title: "사진 속 기억", desc: "그 순간의 분위기를 그대로. 사진은 화질 손실 없이 선명하게 남아요." },
+                rating: { title: "나만의 평점", desc: "내 기준으로 점수를 매기고, 짧은 메모를 곁들이세요." },
+                share: { title: "공유 카드", desc: "사진과 평점으로 깔끔한 공유 카드를 자동으로 만들어요." },
+                cloud: { title: "iCloud 동기화", desc: "데이터는 내 기기와 내 iCloud에. 비공개로, 안전하게, 언제나 동기화돼요." }
+            }
+        },
+        philosophy: {
+            titleLine1: "알고리즘이 아닌,",
+            titleLine2: "나의 취향으로.",
+            content: [
+                "우연히 만난 와인 한 병, 카페 한 곳, 어떤 향기. 금방 스쳐 지나갈 수도 있고, 다시 떠올리고 싶은 기억이 될 수도 있어요.",
+                "Mark'd는 그 기록을 내 기기와 iCloud에 보관해요. 다시 꺼내 볼 때도 그 메모는 여전히 나만의 것이에요."
+            ],
+            signature: "Mark'd. 경험을 기억하고, 나의 삶을 이해하다.",
+            link: "개인정보 보호 약속 읽기"
+        },
+        footer: {
+            privacy: "개인정보 처리방침",
+            support: "고객 지원"
+        },
+        cta: {
+            title: "나만의 도감을 만들어 보세요",
+            subtitle: "Mark'd를 다운로드하고, 정말 좋아하는 것들을 나만 보는 기록으로 남기세요.",
+            appStore: "App Store에서 다운로드하기"
+        },
+        about: {
+            title: "Mark'd 소개",
+            subtitle: "정말 좋아하는 것들을 위한 나만의 도감.",
+            mission: {
+                title: "Mark'd를 만든 이유",
+                content: [
+                    "Mark'd는 좋아하는 것들을 나만 보는 기록으로 남기는 앱이에요. 점수와 메모가 그 순간과 함께 남아, 언제든 나의 취향을 돌아볼 수 있어요.",
+                    "이 도감은 나를 위한 거예요. 누군가에게 보여 주기 위한 것이 아니에요."
+                ]
+            },
+            values: {
+                title: "Mark'd가 지키는 것",
+                privacy: {
+                    title: "개인정보 보호 최우선",
+                    content: "기록, 사진, 평점, 메모는 기기에 저장돼요. iCloud를 켜면 내 개인 iCloud 계정으로 동기화돼요. 저희는 그 데이터를 판매하지 않으며, 앱에는 광고가 없어요."
+                },
+                authenticity: {
+                    title: "보여 주기 위한 기록이 아니에요",
+                    content: "기록은 나의 도감 안에만 머물러요. 피드도, 모두의 평균 평점도 없어요."
+                },
+                quality: {
+                    title: "소중한 것만 남기기",
+                    content: "모든 걸 기록할 필요는 없어요. 다시 찾고 싶은 한 끼, 한 병, 한 곳만 남기면 돼요."
+                }
+            },
+            how: {
+                title: "이렇게 기록해요",
+                content: [
+                    "기록은 한순간이면 충분해요."
+                ],
+                list: [
+                    "바코드에 카메라를 대거나 사진을 찍어요.",
+                    "점수와 짧은 메모를 남겨요.",
+                    "기록은 기기에 저장되고, 동기화를 켜면 iCloud에도 저장돼요.",
+                    "공유 카드는 보내고 싶을 때만 만들어요."
+                ]
+            },
+            team: {
+                title: "Mark'd를 만드는 사람들",
+                content: "Mark'd는 작은 팀이 만들어요. 소셜 네트워크가 아닌, 나만의 도감이에요."
+            },
+            contact: {
+                title: "문의하기",
+                content: "질문이나 의견은 언제든 환영해요."
+            }
+        },
+        privacy: {
+            title: "개인정보 처리방침",
+            lastUpdated: "최종 수정일: 2025년 12월 10일",
+            badges: {
+                label: "개인정보 보호 요약",
+                device: "기기에만 저장",
+                icloud: "개인 iCloud에만 동기화",
+                noTracking: "광고 없음, 추적 없음"
+            },
+            intro: {
+                title: "개인정보 보호에 대한 약속",
+                content: [
+                    "Mark'd는 개인정보 보호가 기본적인 권리라고 믿습니다. 본 개인정보 처리방침은 Mark'd를 이용할 때 저희가 정보를 어떻게 수집, 이용, 보호하는지 설명합니다.",
+                    "Mark'd를 이용하면 본 방침에 따른 정보의 수집 및 이용에 동의하는 것으로 간주됩니다."
+                ]
+            },
+            data: {
+                title: "수집하는 데이터",
+                local: {
+                    title: "로컬 데이터",
+                    content: "모든 기록, 사진, 평점, 메모는 사용자의 기기에 저장됩니다. iCloud 동기화를 직접 선택하지 않는 한, 이 데이터는 기기 밖으로 나가지 않습니다."
+                },
+                icloud: {
+                    title: "iCloud 동기화",
+                    content: "iCloud 동기화를 켜면 데이터가 암호화되어 사용자의 개인 iCloud 계정에 저장됩니다. 이 데이터에는 Apple의 개인정보 처리방침이 적용되며, 저희는 접근할 수 없습니다."
+                },
+                analytics: {
+                    title: "사용 분석",
+                    content: "앱 개선을 위해 익명의 사용 분석 데이터를 수집할 수 있습니다. 이 데이터에는 개인정보나 기록 내용이 포함되지 않습니다."
+                }
+            },
+            use: {
+                title: "데이터 이용 목적",
+                list: [
+                    "Mark'd 서비스 제공 및 유지",
+                    "앱 경험 개선 및 최적화",
+                    "고객 지원 요청에 대한 응답"
+                ],
+                note: "저희는 마케팅 목적으로 개인 데이터를 제3자에게 판매, 대여 또는 공유하지 않습니다."
+            },
+            security: {
+                title: "데이터 보안",
+                content: [
+                    "저희는 데이터 보안을 중요하게 생각합니다. 기기에 저장된 모든 데이터는 iOS 보안 기능으로 보호됩니다.",
+                    "iCloud 동기화를 사용하는 경우, 데이터는 Apple의 암호화 기준에 따라 전송 중과 저장 시 모두 암호화됩니다."
+                ]
+            },
+            rights: {
+                title: "사용자의 권리",
+                content: [
+                    "사용자는 다음과 같은 권리를 가집니다."
+                ],
+                list: [
+                    "Mark'd에 저장된 모든 데이터에 접근할 권리 (모든 데이터는 사용자의 기기에 있습니다)",
+                    "언제든지 데이터의 일부 또는 전부를 삭제할 권리",
+                    "데이터를 기기에만 보관하고 싶다면 iCloud 동기화를 끌 권리",
+                    "표준 형식으로 데이터를 내보낼 권리"
+                ]
+            },
+            children: {
+                title: "아동의 개인정보",
+                content: "Mark'd는 만 13세 미만 아동을 대상으로 하지 않습니다. 저희는 만 13세 미만 아동의 개인정보를 고의로 수집하지 않습니다."
+            },
+            changes: {
+                title: "방침의 변경",
+                content: "본 개인정보 처리방침은 수시로 업데이트될 수 있습니다. 변경 사항이 있을 경우 이 페이지에 새로운 개인정보 처리방침을 게시하고 '최종 수정일'을 갱신하여 알려 드립니다."
+            },
+            contact: {
+                title: "문의하기",
+                content: "본 개인정보 처리방침에 관한 문의는 아래로 연락해 주세요:"
+            }
+        },
+        inapp: {
+            title: "Safari에서 열기",
+            subtitle: "인앱 브라우저에서는 App Store로 바로 이동할 수 없어요.",
+            step1: "1. 오른쪽 위 메뉴(•••)를 탭하세요",
+            step2: "2. 'Safari에서 열기' 또는 기본 브라우저를 선택하세요",
+            dismiss: "확인"
+        }
     }
 };
 
@@ -1103,7 +1504,7 @@ if (typeof window !== 'undefined') {
 
     const supportedLangs = (window.MarkdBoot && Array.isArray(window.MarkdBoot.supportedLangs))
         ? window.MarkdBoot.supportedLangs.slice()
-        : ['en', 'zh', 'zh-TW'];
+        : ['en', 'zh', 'zh-TW', 'ja', 'ko'];
 
     let currentLang = 'en';
     let dropdownBound = false;
@@ -1120,6 +1521,8 @@ if (typeof window !== 'undefined') {
         }
         if (lang === 'zh') return '简';
         if (lang === 'zh-TW') return '繁';
+        if (lang === 'ja') return '日';
+        if (lang === 'ko') return '한';
         return 'En';
     }
 

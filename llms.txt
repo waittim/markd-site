@@ -2,7 +2,7 @@
 
 > Mark'd is a private life library for iOS. It keeps photos, ratings, and notes for what you actually like. Records stay on your device and, if you turn it on, in your personal iCloud. There is no feed, no public scores, and no ads.
 
-Every page exists in English at the site root, in Simplified Chinese (你的私人生活图鉴) under https://mark-d.com/zh/, and in Traditional Chinese (你的私人生活圖鑑) under https://mark-d.com/zh-tw/. The facts below are the same in every language.
+Every page exists in English at the site root, in Simplified Chinese (你的私人生活图鉴) under https://mark-d.com/zh/, in Traditional Chinese (你的私人生活圖鑑) under https://mark-d.com/zh-tw/, in Japanese (あなただけの暮らしの図鑑) under https://mark-d.com/ja/, and in Korean (나만의 취향 도감) under https://mark-d.com/ko/. The app itself is in English and Chinese. The facts below are the same in every language.
 
 ## Pages
 
@@ -11,6 +11,8 @@ Every page exists in English at the site root, in Simplified Chinese (你的私�
 - [Privacy Policy](https://mark-d.com/privacy.html): What is stored, iCloud sync, analytics, and the rights of the person using the app. Last updated 2025-12-10.
 - [首页（简体中文）](https://mark-d.com/zh/), [关于](https://mark-d.com/zh/about.html), [隐私政策](https://mark-d.com/zh/privacy.html)
 - [首頁（繁體中文）](https://mark-d.com/zh-tw/), [關於](https://mark-d.com/zh-tw/about.html), [隱私政策](https://mark-d.com/zh-tw/privacy.html)
+- [ホーム（日本語）](https://mark-d.com/ja/), [概要](https://mark-d.com/ja/about.html), [プライバシーポリシー](https://mark-d.com/ja/privacy.html)
+- [홈（한국어）](https://mark-d.com/ko/), [소개](https://mark-d.com/ko/about.html), [개인정보 처리방침](https://mark-d.com/ko/privacy.html)
 
 ## Product
 

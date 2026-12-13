@@ -15,7 +15,7 @@
     function renderNavbar(options = {}) {
         const downloadLink = escapeAttr(options.downloadLink || '#download');
         const showHome = options.showHome === true;
-        // Pages under /zh/ and /zh-tw/ set <html data-root="../"> so shared assets resolve.
+        // Localized pages (/zh/, /zh-tw/, /ja/, /ko/) set <html data-root="../"> so shared assets resolve.
         const root = escapeAttr(document.documentElement.getAttribute('data-root') || '');
 
         return `

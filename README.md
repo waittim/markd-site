@@ -5,7 +5,7 @@ Marketing site for Mark'd — a private life library for iOS. Static HTML/CSS/JS
 ## Features
 
 - Light / dark theme with system preference and manual override
-- English, Simplified Chinese, and Traditional Chinese (`en` / `zh` / `zh-TW`), each with its own static pages (`/`, `/zh/`, `/zh-tw/`) and hreflang
+- English, Simplified Chinese, Traditional Chinese, Japanese, and Korean (`en` / `zh` / `zh-TW` / `ja` / `ko`), each with its own static pages (`/`, `/zh/`, `/zh-tw/`, `/ja/`, `/ko/`) and hreflang
 - Responsive layout for mobile and desktop
 - Shared navbar / footer components
 - Blocking head script for theme and language, then one deferred JS bundle
@@ -20,7 +20,9 @@ markd-site/
 ├── privacy.html               # Privacy policy
 ├── zh/                        # Simplified Chinese pages (generated; do not edit)
 ├── zh-tw/                     # Traditional Chinese pages (generated; do not edit)
-├── sitemap.xml                # All 9 URLs with hreflang alternates
+├── ja/                        # Japanese pages (generated; do not edit)
+├── ko/                        # Korean pages (generated; do not edit)
+├── sitemap.xml                # All 15 URLs with hreflang alternates
 ├── CNAME                      # Custom domain (mark-d.com)
 ├── PRODUCT.md                 # Product brief
 ├── DESIGN.md                  # Design notes
@@ -118,13 +120,13 @@ Bundle order (from `scripts/build-js.sh`):
 
 ## Languages
 
-The English pages at the root are the source. `scripts/build-locales.mjs` writes the Chinese pages from them:
+The English pages at the root are the source. `scripts/build-locales.mjs` writes the localized pages from them:
 
-- Text: every `data-i18n`, `data-i18n-aria-label`, and `data-i18n-alt` key is filled from `translations.js`, so search engines get Chinese HTML without running JS.
-- Head: title, description, share card, `og:locale`, and JSON-LD come from `translations[lang].meta`; canonical points to the page itself, and the hreflang block is copied from the English page.
+- Text: every `data-i18n`, `data-i18n-aria-label`, and `data-i18n-alt` key is filled from `translations.js`, so search engines get localized HTML without running JS.
+- Head: title, description, share card, `og:locale`, and JSON-LD come from `translations[lang].meta`; canonical points to the page itself, and the hreflang block is copied from the English page (the script stops if a language is missing from it).
 - Paths: `<html data-locale="zh" data-root="../">` tells `boot.js` and the navbar where the site root is.
 
-The URL decides the language. On an English page, `boot.js` sends a Chinese browser (or a saved manual choice) to `/zh/` or `/zh-tw/`; the language switcher saves the choice and goes to the same page in the other language. Localized pages never redirect.
+The URL decides the language. On an English page, `boot.js` sends a Chinese, Japanese, or Korean browser (or a saved manual choice) to `/zh/`, `/zh-tw/`, `/ja/`, or `/ko/`; the language switcher saves the choice and goes to the same page in the other language. Localized pages never redirect.
 
 After editing an English page or `translations.js`:
 
@@ -133,7 +135,9 @@ After editing an English page or `translations.js`:
 node scripts/build-locales.mjs
 ```
 
-`node scripts/build-locales.mjs --check` exits non-zero if a generated page is out of date. Share images for each language are `assets/images/og-image.jpg`, `og-image-zh.jpg`, and `og-image-zh-tw.jpg`.
+`node scripts/build-locales.mjs --check` exits non-zero if a generated page is out of date. Share images for each language are `assets/images/og-image.jpg`, `og-image-zh.jpg`, `og-image-zh-tw.jpg`, `og-image-ja.jpg`, and `og-image-ko.jpg`.
+
+To add a language: add its strings to `translations.js`, its entry to `LOCALES` in `build-locales.mjs` and to the language tables in `boot.js`, its hreflang line to the three English pages and `sitemap.xml`, then run both build commands.
 
 ## Local Development
 

@@ -3,74 +3,152 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mark-d.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/"/>
   </url>
   <url>
     <loc>https://mark-d.com/zh/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/"/>
   </url>
   <url>
     <loc>https://mark-d.com/zh-tw/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/"/>
+  </url>
+  <url>
+    <loc>https://mark-d.com/ja/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/"/>
+  </url>
+  <url>
+    <loc>https://mark-d.com/ko/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/"/>
   </url>
   <url>
     <loc>https://mark-d.com/about.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/about.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/about.html"/>
   </url>
   <url>
     <loc>https://mark-d.com/zh/about.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/about.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/about.html"/>
   </url>
   <url>
     <loc>https://mark-d.com/zh-tw/about.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/about.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://mark-d.com/ja/about.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://mark-d.com/ko/about.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/about.html"/>
   </url>
   <url>
     <loc>https://mark-d.com/privacy.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/privacy.html"/>
   </url>
   <url>
     <loc>https://mark-d.com/zh/privacy.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/privacy.html"/>
   </url>
   <url>
     <loc>https://mark-d.com/zh-tw/privacy.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://mark-d.com/ja/privacy.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://mark-d.com/ko/privacy.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mark-d.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mark-d.com/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mark-d.com/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mark-d.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mark-d.com/ko/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mark-d.com/privacy.html"/>
   </url>
 </urlset>

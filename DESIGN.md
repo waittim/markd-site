@@ -149,7 +149,7 @@ Palette reads as iOS system gray with a single trustworthy blue accent.
 ## Typography
 
 **Display / Body:** `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`  
-**CJK supplemental:** `Noto Sans SC` (Google Fonts; loaded only for `zh` / `zh-TW` via runtime injection).
+**CJK supplemental:** `Noto Sans SC` / `TC` / `JP` / `KR` (Google Fonts; loaded only for `zh` / `zh-TW` / `ja` / `ko` via runtime injection; Apple devices use the system font).
 
 **Character:** Tight, confident headlines with restrained negative tracking; body copy stays readable at 17px / 1.6.
 
@@ -223,7 +223,7 @@ Hybrid: soft shadows + glass blur, not stacked borders and shadows together.
 ### Do:
 - **Do** use semantic CSS variables for all theme-aware colors.
 - **Do** keep primary CTA copy factual ("Download on the App Store") and link to the real listing.
-- **Do** maintain en / zh-Hans / zh-Hant parity for visible strings and `aria-label`s.
+- **Do** maintain en / zh-Hans / zh-Hant / ja / ko parity for visible strings and `aria-label`s.
 - **Do** preserve 44px touch targets on footer controls, nav actions, and text links.
 - **Do** run `scripts/optimize-images.py` after replacing PNG screenshots, then `scripts/build-js.sh` after JS edits.
 

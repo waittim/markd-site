@@ -7,7 +7,7 @@
 
     const supportedLangs = (window.MarkdBoot && Array.isArray(window.MarkdBoot.supportedLangs))
         ? window.MarkdBoot.supportedLangs.slice()
-        : ['en', 'zh', 'zh-TW'];
+        : ['en', 'zh', 'zh-TW', 'ja', 'ko'];
 
     let currentLang = 'en';
     let dropdownBound = false;
@@ -24,6 +24,8 @@
         }
         if (lang === 'zh') return '简';
         if (lang === 'zh-TW') return '繁';
+        if (lang === 'ja') return '日';
+        if (lang === 'ko') return '한';
         return 'En';
     }
 

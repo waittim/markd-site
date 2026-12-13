@@ -28,7 +28,7 @@ Two mechanisms that neighboring diary, public-rating, or social “seed” produ
 
 - Visitors evaluate the product on the marketing site (desktop and mobile browsers) before installing.
 - The app itself is used on iPhone in real-world moments (scanning, photographing, rating, optional share-card export).
-- Site supports English, Simplified Chinese, and Traditional Chinese; light/dark theme follows system preference with manual override.
+- Site supports English, Simplified Chinese, Traditional Chinese, Japanese, and Korean; light/dark theme follows system preference with manual override.
 
 ## Capabilities and Constraints
 
@@ -36,7 +36,7 @@ Two mechanisms that neighboring diary, public-rating, or social “seed” produ
 
 - Static marketing pages: home, about, privacy (`index.html`, `about.html`, `privacy.html`).
 - App Store download CTA; custom domain `mark-d.com` (GitHub Pages).
-- Theme toggle, language switcher (en / zh / zh-TW), shared navbar/footer components.
+- Theme toggle, language switcher (en / zh / zh-TW / ja / ko), shared navbar/footer components.
 - Contact: `support@mark-d.com`.
 
 **Product (app claims the site must not contradict)**
@@ -83,5 +83,5 @@ Two mechanisms that neighboring diary, public-rating, or social “seed” produ
 ## Accessibility & Inclusion
 
 - Required standard for this site: **WCAG 2.x Level AA** (confirmed at init).
-- Languages: English, Simplified Chinese, Traditional Chinese must remain available and consistent.
+- Languages: English, Simplified Chinese, Traditional Chinese, Japanese, and Korean must remain available and consistent.
 - No additional disability-specific user research was recorded at init; treat AA as the floor, not a ceiling.
