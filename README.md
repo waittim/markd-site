@@ -4,7 +4,7 @@ Marketing site for Mark'd — a private life library for iOS. Static HTML/CSS/JS
 
 ## Features
 
-- Light / dark theme with system preference and manual override
+- Light / dark theme: follows the system by default, footer button cycles System / Light / Dark
 - English, Simplified Chinese, Traditional Chinese, Japanese, and Korean (`en` / `zh` / `zh-TW` / `ja` / `ko`), each with its own static pages (`/`, `/zh/`, `/zh-tw/`, `/ja/`, `/ko/`) and hreflang
 - Responsive layout for mobile and desktop
 - Shared navbar / footer components

@@ -211,7 +211,7 @@ Hybrid: soft shadows + glass blur, not stacked borders and shadows together.
 - **Capability:** open type on the canvas, not a repeated card. iCloud closes the group as a full-width row.
 
 ### Footer
-- Top border `--glass-border`; brand + text links + circular 44px icon buttons for language/theme.
+- Top border `--glass-border`; brand + text links + circular 44px icon buttons for language/theme. The theme button shows the current mode (monitor = System, sun = Light, moon = Dark) and cycles through them.
 - Language dropdown: `--bg-secondary`, `--radius-sm`, appears above toggle.
 
 ### Themed imagery

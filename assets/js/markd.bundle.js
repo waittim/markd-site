@@ -181,11 +181,18 @@
 (function () {
     'use strict';
 
-    const MOON_PATH = 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z';
-    const SUN_PATH = 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z';
+    /* The footer button cycles three modes and shows the current one:
+       'system' (default) follows prefers-color-scheme; 'light' and 'dark' override it.
+       A manual mode is stored as theme_manual=true + theme (the keys boot.js reads before
+       first paint); 'system' removes both. */
+    const ICONS = {
+        system: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+        light: 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z',
+        dark: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z'
+    };
+    const MODE_NAMES = { system: 'System', light: 'Light', dark: 'Dark' };
 
-    let currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    let isManualTheme = false;
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     function storageGet(key) {
         try {
@@ -201,58 +208,86 @@
         } catch (e) {}
     }
 
-    function pathDataFor(theme) {
-        return theme === 'dark' ? SUN_PATH : MOON_PATH;
+    function storageRemove(key) {
+        try {
+            localStorage.removeItem(key);
+        } catch (e) {}
+    }
+
+    function storedMode() {
+        if (storageGet('theme_manual') !== 'true') return 'system';
+        const theme = storageGet('theme');
+        return theme === 'light' || theme === 'dark' ? theme : 'system';
+    }
+
+    let mode = storedMode();
+
+    function systemTheme() {
+        return darkQuery.matches ? 'dark' : 'light';
+    }
+
+    function resolvedTheme() {
+        return mode === 'system' ? systemTheme() : mode;
+    }
+
+    /* From 'system' the first click always flips what is on screen; the next click picks the
+       system's own theme explicitly, and the one after returns to following the system. */
+    function nextMode() {
+        const system = systemTheme();
+        if (mode === 'system') return system === 'dark' ? 'light' : 'dark';
+        if (mode !== system) return system;
+        return 'system';
     }
 
     function initTheme() {
-        const attr = document.documentElement.getAttribute('data-theme');
-        currentTheme = attr === 'dark' ? 'dark' : 'light';
-        isManualTheme = storageGet('theme_manual') === 'true';
-
-        const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        darkModeQuery.addEventListener('change', (e) => {
-            if (!isManualTheme) {
-                currentTheme = e.matches ? 'dark' : 'light';
-                applyTheme(false);
-            }
+        mode = storedMode();
+        darkQuery.addEventListener('change', () => {
+            if (mode === 'system') applyTheme();
         });
-
-        applyTheme(false);
+        applyTheme();
     }
 
     function syncThemeMedia() {
         if (window.MarkdBoot && typeof window.MarkdBoot.applyThemedImages === 'function') {
-            window.MarkdBoot.applyThemedImages(currentTheme);
+            window.MarkdBoot.applyThemedImages(resolvedTheme());
         }
     }
 
-    function applyTheme(saveAsManual = true) {
-        document.documentElement.setAttribute('data-theme', currentTheme);
+    function applyTheme() {
+        document.documentElement.setAttribute('data-theme', resolvedTheme());
         syncThemeMedia();
-
-        if (saveAsManual) {
-            storageSet('theme', currentTheme);
-            storageSet('theme_manual', 'true');
-            isManualTheme = true;
-        }
-
         updateThemeButton();
     }
 
-    function toggleTheme() {
-        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
-        applyTheme(true);
+    function setMode(next) {
+        mode = next === 'light' || next === 'dark' ? next : 'system';
+        if (mode === 'system') {
+            storageRemove('theme');
+            storageRemove('theme_manual');
+        } else {
+            storageSet('theme', mode);
+            storageSet('theme_manual', 'true');
+        }
+        applyTheme();
+    }
+
+    function cycleMode() {
+        setMode(nextMode());
+    }
+
+    function modeName(value) {
+        return translateLabel('a11y.themeModes.' + value, MODE_NAMES[value]);
     }
 
     function updateThemeButton() {
-        const lightLabel = translateLabel('a11y.themeToLight', 'Switch to light theme');
-        const darkLabel = translateLabel('a11y.themeToDark', 'Switch to dark theme');
-        const nextLabel = currentTheme === 'dark' ? lightLabel : darkLabel;
-        const markup = `<path d="${pathDataFor(currentTheme)}"/>`;
+        const label = translateLabel('a11y.themeLabel', 'Theme: {current}. Switch to {next}.')
+            .replace('{current}', modeName(mode))
+            .replace('{next}', modeName(nextMode()));
+        const markup = `<path d="${ICONS[mode]}"/>`;
 
         document.querySelectorAll('.theme-toggle').forEach((btn) => {
-            btn.setAttribute('aria-label', nextLabel);
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
             const icon = btn.querySelector('svg');
             if (icon) icon.innerHTML = markup;
         });
@@ -261,7 +296,7 @@
     function translateLabel(key, fallback) {
         if (window.MarkdI18n && typeof window.MarkdI18n.getTranslation === 'function') {
             const value = window.MarkdI18n.getTranslation(key);
-            if (value && value !== key) return value;
+            if (typeof value === 'string' && value !== key) return value;
         }
         return fallback;
     }
@@ -269,12 +304,14 @@
     if (typeof window !== 'undefined') {
         window.MarkdTheme = {
             init: initTheme,
-            toggle: toggleTheme,
-            getCurrentTheme: () => currentTheme,
+            toggle: cycleMode,
+            getMode: () => mode,
+            setMode: setMode,
+            getCurrentTheme: resolvedTheme,
             apply: applyTheme,
             syncMedia: syncThemeMedia,
             refreshLabels: updateThemeButton,
-            iconPathData: () => pathDataFor(currentTheme)
+            iconPathData: () => ICONS[mode]
         };
     }
 })();
@@ -372,7 +409,7 @@
         if (window.MarkdTheme && typeof window.MarkdTheme.iconPathData === 'function') {
             return window.MarkdTheme.iconPathData();
         }
-        return 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z';
+        return 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z';
     }
 
     function renderFooter() {
@@ -401,7 +438,7 @@
                                     </svg>
                                     <span class="lang-text">${langLabel}</span>
                                 </button>
-                                <button type="button" class="footer-btn theme-toggle" aria-label="Switch to dark theme">
+                                <button type="button" class="footer-btn theme-toggle" aria-label="Theme">
                                     <svg class="footer-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <path d="${themePath}"/>
                                     </svg>
@@ -509,8 +546,8 @@ const translations = {
             skip: "Skip to content",
             langToggle: "Switch language",
             langMenu: "Language",
-            themeToLight: "Switch to light theme",
-            themeToDark: "Switch to dark theme"
+            themeLabel: "Theme: {current}. Switch to {next}.",
+            themeModes: { system: "System", light: "Light", dark: "Dark" }
         },
         hero: {
             titleLine1: "Your Life",
@@ -711,8 +748,8 @@ const translations = {
             skip: "跳到主要内容",
             langToggle: "切换语言",
             langMenu: "语言",
-            themeToLight: "切换到浅色模式",
-            themeToDark: "切换到深色模式"
+            themeLabel: "主题：{current}，点击切换为{next}",
+            themeModes: { system: "跟随系统", light: "浅色模式", dark: "深色模式" }
         },
         hero: {
             titleLine1: "属于你的",
@@ -913,8 +950,8 @@ const translations = {
             skip: "跳到主要內容",
             langToggle: "切換語言",
             langMenu: "語言",
-            themeToLight: "切換到淺色模式",
-            themeToDark: "切換到深色模式"
+            themeLabel: "主題：{current}，點擊切換為{next}",
+            themeModes: { system: "跟隨系統", light: "淺色模式", dark: "深色模式" }
         },
         hero: {
             titleLine1: "屬於你的",
@@ -1115,8 +1152,8 @@ const translations = {
             skip: "本文へスキップ",
             langToggle: "言語を切り替える",
             langMenu: "言語",
-            themeToLight: "ライトモードに切り替える",
-            themeToDark: "ダークモードに切り替える"
+            themeLabel: "テーマ：{current}。クリックで{next}に切り替え",
+            themeModes: { system: "システム設定", light: "ライトモード", dark: "ダークモード" }
         },
         hero: {
             titleLine1: "あなただけの",
@@ -1317,8 +1354,8 @@ const translations = {
             skip: "본문으로 건너뛰기",
             langToggle: "언어 변경",
             langMenu: "언어",
-            themeToLight: "라이트 모드로 전환",
-            themeToDark: "다크 모드로 전환"
+            themeLabel: "테마: {current}. 클릭하여 {next} 사용",
+            themeModes: { system: "시스템 설정", light: "라이트 모드", dark: "다크 모드" }
         },
         hero: {
             titleLine1: "나만의",

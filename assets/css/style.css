@@ -4,6 +4,7 @@
 
 /* --- CSS Variables --- */
 :root {
+    color-scheme: light;
     --bg-primary: #F2F2F7;
     --bg-secondary: #FFFFFF;
     --text-primary: #1D1D1F;
@@ -35,6 +36,7 @@
 }
 
 [data-theme='dark'] {
+    color-scheme: dark;
     --bg-primary: #0B0B0D;
     --bg-secondary: #161618;
     --text-primary: #F5F5F7;

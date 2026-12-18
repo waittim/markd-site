@@ -28,7 +28,7 @@ Two mechanisms that neighboring diary, public-rating, or social “seed” produ
 
 - Visitors evaluate the product on the marketing site (desktop and mobile browsers) before installing.
 - The app itself is used on iPhone in real-world moments (scanning, photographing, rating, optional share-card export).
-- Site supports English, Simplified Chinese, Traditional Chinese, Japanese, and Korean; light/dark theme follows system preference with manual override.
+- Site supports English, Simplified Chinese, Traditional Chinese, Japanese, and Korean; light/dark theme follows system preference by default; the footer button cycles System / Light / Dark.
 
 ## Capabilities and Constraints
 

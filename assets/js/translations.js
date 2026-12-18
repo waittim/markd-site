@@ -24,8 +24,8 @@ const translations = {
             skip: "Skip to content",
             langToggle: "Switch language",
             langMenu: "Language",
-            themeToLight: "Switch to light theme",
-            themeToDark: "Switch to dark theme"
+            themeLabel: "Theme: {current}. Switch to {next}.",
+            themeModes: { system: "System", light: "Light", dark: "Dark" }
         },
         hero: {
             titleLine1: "Your Life",
@@ -226,8 +226,8 @@ const translations = {
             skip: "跳到主要内容",
             langToggle: "切换语言",
             langMenu: "语言",
-            themeToLight: "切换到浅色模式",
-            themeToDark: "切换到深色模式"
+            themeLabel: "主题：{current}，点击切换为{next}",
+            themeModes: { system: "跟随系统", light: "浅色模式", dark: "深色模式" }
         },
         hero: {
             titleLine1: "属于你的",
@@ -428,8 +428,8 @@ const translations = {
             skip: "跳到主要內容",
             langToggle: "切換語言",
             langMenu: "語言",
-            themeToLight: "切換到淺色模式",
-            themeToDark: "切換到深色模式"
+            themeLabel: "主題：{current}，點擊切換為{next}",
+            themeModes: { system: "跟隨系統", light: "淺色模式", dark: "深色模式" }
         },
         hero: {
             titleLine1: "屬於你的",
@@ -630,8 +630,8 @@ const translations = {
             skip: "本文へスキップ",
             langToggle: "言語を切り替える",
             langMenu: "言語",
-            themeToLight: "ライトモードに切り替える",
-            themeToDark: "ダークモードに切り替える"
+            themeLabel: "テーマ：{current}。クリックで{next}に切り替え",
+            themeModes: { system: "システム設定", light: "ライトモード", dark: "ダークモード" }
         },
         hero: {
             titleLine1: "あなただけの",
@@ -832,8 +832,8 @@ const translations = {
             skip: "본문으로 건너뛰기",
             langToggle: "언어 변경",
             langMenu: "언어",
-            themeToLight: "라이트 모드로 전환",
-            themeToDark: "다크 모드로 전환"
+            themeLabel: "테마: {current}. 클릭하여 {next} 사용",
+            themeModes: { system: "시스템 설정", light: "라이트 모드", dark: "다크 모드" }
         },
         hero: {
             titleLine1: "나만의",
