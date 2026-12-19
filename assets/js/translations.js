@@ -64,7 +64,8 @@ const translations = {
         },
         cta: {
             title: "Build your library",
-            subtitle: "Download Mark'd and keep a private record of\u00A0what\u00A0you\u00A0actually\u00A0like.",
+            subtitlePre: "Download Mark'd and keep a private record",
+            subtitlePost: " of\u00A0what\u00A0you\u00A0actually\u00A0like.",
             appStore: "Download on the App Store"
         },
         about: {
@@ -240,14 +241,14 @@ const translations = {
             titleHighlight: "留给自己。",
             spotlight: {
                 title: "只属于你的私家典藏",
-                desc: "照片、评分与随笔安放于个人设备与 iCloud。\n没有动态流与公开评分，只有沉淀的真实品味。"
+                desc: "照片、评分与随笔\u200b安放于个人设备与\u00a0iCloud。\n没有动态流与公开评分，只有沉淀的真实品味。"
             },
             cards: {
                 scan: { title: "扫码即录", desc: "对准条形码，Mark'd 即刻识别商品信息，轻松将记忆与当下温柔相连。" },
-                visual: { title: "视觉记忆", desc: "封存当下的真实氛围。完整保留原片细节与质感，绝不在画质上妥协。" },
+                visual: { title: "视觉记忆", desc: "封存当下的真实氛围。完整保留原片\u200b细节与质感，绝不在画质上妥协。" },
                 rating: { title: "私人评分", desc: "给出专属你的星级，记下一两句心境随笔。无需参考大众均分，只忠于自己的喜好。" },
                 share: { title: "分享卡片", desc: "一键生成排版考究的视觉卡片。想与好友分享美好时，随时轻巧传递。" },
-                cloud: { title: "iCloud 同步", desc: "数据静静安放在本地设备与个人 iCloud 中。私密、安全，时刻保持同步。" }
+                cloud: { title: "iCloud 同步", desc: "数据静静安放在本地设备与个人\u00a0iCloud\u00a0中。私密、安全，时刻保持同步。" }
             }
         },
         philosophy: {
@@ -255,7 +256,7 @@ const translations = {
             titleLine2: "而非算法。",
             content: [
                 "偶然遇见的一瓶好酒、转角巧遇的咖啡馆、一种触动思绪的香气——它们可能转瞬即逝，也可能成为日后反复回味的珍贵记忆。",
-                "Mark'd 将这份记录安放在你的设备与个人 iCloud 里。当你再次翻阅，那些感受始终只属于你自己。"
+                "Mark'd 将这份记录安放在\u200b你的设备与个人\u00a0iCloud\u00a0里。当你再次翻阅，那些感受始终只属于你自己。"
             ],
             signature: "Mark'd. 记住你的体验，理解你的生活。",
             link: "阅读隐私承诺"
@@ -266,7 +267,8 @@ const translations = {
         },
         cta: {
             title: "开始建立你的生活图鉴",
-            subtitle: "下载 Mark'd，静心记录那些你真正热爱的微小事物。",
+            subtitlePre: "下载 Mark'd，静心记录",
+            subtitlePost: "那些你真正热爱的微小事物。",
             appStore: "在 App Store 下载"
         },
         about: {
@@ -442,14 +444,14 @@ const translations = {
             titleHighlight: "留給自己。",
             spotlight: {
                 title: "只屬於你的私家典藏",
-                desc: "照片、評分與隨筆安放於個人裝置與 iCloud。\n沒有動態流與公開評分，只有沉澱的真實品味。"
+                desc: "照片、評分與隨筆\u200b安放於個人裝置與\u00a0iCloud。\n沒有動態流與公開評分，只有沉澱的真實品味。"
             },
             cards: {
                 scan: { title: "掃碼即錄", desc: "對準條碼，Mark'd 即刻識別商品資訊，輕鬆將記憶與當下溫柔相連。" },
-                visual: { title: "視覺記憶", desc: "封存當下的真實氛圍。完整保留原片細節與質感，絕不在畫質上妥協。" },
+                visual: { title: "視覺記憶", desc: "封存當下的真實氛圍。完整保留原片\u200b細節與質感，絕不在畫質上妥協。" },
                 rating: { title: "私人評分", desc: "給出專屬你的星級，記下一兩句心境隨筆。無需參考大眾均分，只忠於自己的喜好。" },
                 share: { title: "分享卡片", desc: "一鍵生成排版考究的視覺卡片。想與好友分享美好時，隨時輕巧傳遞。" },
-                cloud: { title: "iCloud 同步", desc: "資料靜靜安放在本機裝置與個人 iCloud 中。私密、安全，時刻保持同步。" }
+                cloud: { title: "iCloud 同步", desc: "資料靜靜安放在本機裝置與個人\u00a0iCloud\u00a0中。私密、安全，時刻保持同步。" }
             }
         },
         philosophy: {
@@ -457,7 +459,7 @@ const translations = {
             titleLine2: "而非演算法。",
             content: [
                 "偶然遇見的一瓶好酒、轉角巧遇的咖啡館、一種觸動思緒的香氣——它們可能轉瞬即逝，也可能成為日後反覆回味的珍貴記憶。",
-                "Mark'd 將這份記錄安放在你的裝置與個人 iCloud 裡。當你再次翻閱，那些感受始終只屬於你自己。"
+                "Mark'd 將這份記錄安放在\u200b你的裝置與個人\u00a0iCloud\u00a0裡。當你再次翻閱，那些感受始終只屬於你自己。"
             ],
             signature: "Mark'd. 記住你的體驗，理解你的生活。",
             link: "閱讀隱私承諾"
@@ -468,7 +470,8 @@ const translations = {
         },
         cta: {
             title: "開始建立你的生活圖鑑",
-            subtitle: "下載 Mark'd，靜心記錄那些你真正熱愛的微小事物。",
+            subtitlePre: "下載 Mark'd，靜心記錄",
+            subtitlePost: "那些你真正熱愛的微小事物。",
             appStore: "在 App Store 下載"
         },
         about: {
@@ -670,7 +673,8 @@ const translations = {
         },
         cta: {
             title: "あなたの図鑑をつくろう",
-            subtitle: "また行きたいお店の写真から。",
+            subtitlePre: "また行きたい",
+            subtitlePost: "お店の写真から。",
             appStore: "App Storeからダウンロード"
         },
         about: {
@@ -872,7 +876,8 @@ const translations = {
         },
         cta: {
             title: "나만의 도감을 만들어 보세요",
-            subtitle: "오늘 마신 커피에 별점을 매겨 보세요.",
+            subtitlePre: "오늘 마신 커피에",
+            subtitlePost: " 별점을 매겨 보세요.",
             appStore: "App Store에서 다운로드하기"
         },
         about: {

@@ -15,24 +15,12 @@
     function renderNavbar(options = {}) {
         const downloadLink = escapeAttr(options.downloadLink || '#download');
         const showHome = options.showHome === true;
-        // Localized pages (/zh/, /zh-tw/, /ja/, /ko/) set <html data-root="../"> so shared assets resolve.
-        const root = escapeAttr(document.documentElement.getAttribute('data-root') || '');
 
         return `
             <nav class="navbar">
                 <div class="navbar-container">
                     <div class="navbar-glass">
                         <a href="./" class="navbar-brand">
-                            <img
-                                src="${root}assets/images/Markd-iOS-Default-240.png"
-                                data-src-light="${root}assets/images/Markd-iOS-Default-240.png"
-                                data-src-dark="${root}assets/images/Markd-iOS-Dark-240.png"
-                                alt="Mark'd"
-                                class="app-icon"
-                                width="32"
-                                height="32"
-                                decoding="async"
-                            >
                             <span class="navbar-brand-text">Mark'd</span>
                         </a>
                         <div class="navbar-actions">

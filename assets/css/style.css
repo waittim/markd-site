@@ -338,7 +338,7 @@ h3, h4, h5, h6 {
 .navbar-brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    min-height: 2.75rem;
     font-size: 1.125rem;
     font-weight: 700;
     letter-spacing: -0.015em;
@@ -352,11 +352,6 @@ h3, h4, h5, h6 {
 .navbar-brand:active {
     opacity: 0.65;
     transform: scale(0.97);
-}
-
-.navbar-brand .app-icon {
-    border-radius: 8px;
-    flex-shrink: 0;
 }
 
 .navbar-actions {
@@ -856,6 +851,16 @@ h3, h4, h5, h6 {
     text-wrap: pretty;
 }
 
+html:lang(zh) .cta-title {
+    text-wrap: balance;
+}
+
+html:lang(zh) .cta-subtitle span {
+    display: inline-block;
+    max-width: 100%;
+    text-wrap: balance;
+}
+
 .cta-buttons {
     display: flex;
     gap: 16px;
@@ -880,16 +885,9 @@ h3, h4, h5, h6 {
 
 .footer-content {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     gap: 28px;
     align-items: center;
-}
-
-@media (min-width: 768px) {
-    .footer-content {
-        flex-direction: row;
-        justify-content: space-between;
-    }
 }
 
 .footer-brand {
@@ -1442,6 +1440,36 @@ body[data-page="home"] .footer {
         gap: 24px;
     }
 
+    .feature-spotlight-title,
+    .feature-spotlight-desc,
+    .capability p,
+    .philosophy-content p,
+    .philosophy-signature {
+        text-wrap: balance;
+    }
+
+    /* Prefer punctuation and the soft breaks in the Chinese copy. */
+    html:lang(zh) :is(.feature-spotlight-desc, .capability p, .philosophy-content p) {
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    html:lang(zh) .capability p {
+        max-width: none;
+    }
+
+    html:lang(en) .features-content-side .features-title {
+        font-size: clamp(1.5rem, 8.3vw, 2.15rem);
+    }
+
+    html:lang(en) .feature-spotlight-title {
+        font-size: clamp(1.125rem, 5.8vw, 1.35rem);
+    }
+
+    html:lang(en) .feature-spotlight-desc {
+        white-space: normal;
+    }
+
     .feature-spotlight {
         padding: 24px 20px;
         min-height: auto;
@@ -1459,21 +1487,44 @@ body[data-page="home"] .footer {
     .philosophy-content {
         margin: 0 auto;
     }
+}
 
-    .footer-content {
-        text-align: center;
+@media (width < 768px) {
+    .footer,
+    body[data-page="home"] .footer {
+        padding-top: 1rem;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     }
 
-    .footer-links {
-        flex-direction: column;
-        gap: 14px;
+    .footer-content {
+        max-width: 440px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+
+    .footer-brand {
+        display: flex;
         align-items: center;
+        min-height: 2.75rem;
     }
 
     .footer-controls {
         flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+
+    .footer-links {
+        order: 1;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+    }
+
+    .footer-links a {
+        min-width: 2.75rem;
         justify-content: center;
-        row-gap: 8px;
     }
 }
 
@@ -1546,7 +1597,30 @@ html:is([lang="ja"], [lang="ko"]) :is(
     }
 }
 
+/* Keep the longer Japanese footer labels together on narrow phones. */
+@media (max-width: 374px) {
+    html[lang="ja"] .footer {
+        padding-left: calc(12px + env(safe-area-inset-left, 0px));
+        padding-right: calc(12px + env(safe-area-inset-right, 0px));
+    }
+
+    html[lang="ja"] .footer-links {
+        font-size: clamp(0.8125rem, 4vw, 0.875rem);
+        column-gap: 8px;
+    }
+}
+
 @media (max-width: 360px) {
+    html:lang(zh) .cta-title {
+        font-size: clamp(1.5rem, 8.8vw, 2rem);
+    }
+
+    html:lang(zh) .philosophy-signature,
+    html:lang(ko) .philosophy-content {
+        font-size: 0.9375rem;
+        letter-spacing: -0.02em;
+    }
+
     html[lang="ja"] .philosophy-signature {
         font-size: 0.9375rem;
     }
